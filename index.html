@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduAdmin Pro — College Management System</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/modules.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon">E</div>
+            <div class="logo-text">
+                <div class="title">EduAdmin Pro</div>
+                <div class="subtitle">College Management</div>
+            </div>
+        </div>
+
+        <nav class="nav-wrap">
+            <div class="nav-section-label">Overview</div>
+            <div class="nav-item active" data-section="dashboard"><span class="nav-icon">📊</span>Dashboard</div>
+
+            <div class="nav-section-label">Academics</div>
+            <div class="nav-item" data-section="students"><span class="nav-icon">🎓</span>Students</div>
+            <div class="nav-item" data-section="faculty"><span class="nav-icon">👨‍🏫</span>Faculty</div>
+            <div class="nav-item" data-section="courses"><span class="nav-icon">📚</span>Courses &amp; Subjects</div>
+            <!--<div class="nav-item" data-section="timetable"><span class="nav-icon">🗓️</span>Timetable</div>-->
+
+            <div class="nav-section-label">Operations</div>
+            <div class="nav-item" data-section="attendance"><span class="nav-icon">✅</span>Attendance<span class="nav-badge" id="att-badge">142</span></div>
+            <div class="nav-item" data-section="exams"><span class="nav-icon">📝</span>Exams &amp; Results</div>
+            <div class="nav-item" data-section="fees"><span class="nav-icon">💰</span>Fee Management<span class="nav-badge" id="fee-badge">134</span></div>
+            <div class="nav-item" data-section="library"><span class="nav-icon">📖</span>Library</div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <div class="admin-name">Admin User</div>
+                <div class="admin-role">Principal Office</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div id="main">
+        <!-- Topbar -->
+        <div id="topbar">
+            <div class="topbar-left">
+                <div class="page-title" id="page-title">Dashboard</div>
+                <div class="breadcrumb" id="breadcrumb">Home / Dashboard</div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-wrap">
+                    <input class="search-input" type="text" placeholder="Search students, faculty..." id="global-search" />
+                </div>
+                <button class="btn btn-primary" onclick="App.openAddModal()">+ Add New</button>
+            </div>
+        </div>
+
+        <!-- Sections injected by JS modules -->
+        <div id="content">
+            <div id="sec-dashboard" class="section active"></div>
+            <div id="sec-students" class="section"></div>
+            <div id="sec-faculty" class="section"></div>
+            <div id="sec-courses" class="section"></div>
+            <div id="sec-timetable" class="section"></div>
+            <div id="sec-attendance" class="section"></div>
+            <div id="sec-exams" class="section"></div>
+            <div id="sec-fees" class="section"></div>
+            <div id="sec-library" class="section"></div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">Add New</div>
+                <button class="modal-close" onclick="Modal.close()">&#x2715;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn" onclick="Modal.close()">Cancel</button>
+                <button class="btn btn-primary" id="save-btn" onclick="Modal.save()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- JS: Data layer -->
+    <script src="js/data/students.js"></script>
+    <script src="js/data/faculty.js"></script>
+    <script src="js/data/courses.js"></script>
+    <script src="js/data/attendance.js"></script>
+    <script src="js/data/exams.js"></script>
+    <script src="js/data/fees.js"></script>
+    <script src="js/data/library.js"></script>
+
+    <!-- JS: Charts -->
+    <script src="js/charts/charts.js"></script>
+
+    <!-- JS: Modules (sections) -->
+    <script src="js/modules/dashboard.js"></script>
+    <script src="js/modules/students.js"></script>
+    <script src="js/modules/faculty.js"></script>
+    <script src="js/modules/courses.js"></script>
+    <script src="js/modules/timetable.js"></script>
+    <script src="js/modules/attendance.js"></script>
+    <script src="js/modules/exams.js"></script>
+    <script src="js/modules/fees.js"></script>
+    <script src="js/modules/library.js"></script>
+
+    <!-- JS: Core app -->
+    <script src="js/modal.js"></script>
+    <script src="js/filter.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
